@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tạo CV xanh navy</title>
+<meta name="claude:search" content="Trình tạo CV: điền thông tin vào biểu mẫu và xem ngay bản CV một trang khổ A4 với cột trái màu xanh navy, ảnh chân dung tròn, mục học vấn và kinh nghiệm dạng dòng thời gian. Có thể tải ảnh lên, thêm bớt mục và tải về bản PDF. Giống mẫu CV Canva, resume builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0c1626);--panel:light-dark(#ffffff,#13213a);--ink:light-dark(#10223b,#e8eef7);--mute:light-dark(#5b6b80,#9fb0c8);--line:light-dark(#d5dce6,#2a3c5a);--navy:#12355b;--acc:#2f7de1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:18px max(16px,3vw);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.05;font-weight:700}
+header p{margin:4px 0 0;font-size:14px;opacity:.8}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:#fff;color:var(--navy);border-color:#fff;font-weight:600}
+header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+header button.pri{background:#fff;color:var(--navy)}
+main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;padding:24px max(16px,3vw);max-width:1500px;margin:auto;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:16px}
+fieldset{border:0;background:var(--panel);border-radius:14px;padding:16px;margin:0;display:grid;gap:12px}
+legend{float:left;width:100%;font-weight:700;font-size:18px;color:var(--ink);padding:0;margin-bottom:4px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:80px;resize:vertical}
+input[type=range]{padding:0;border:0;accent-color:var(--acc);min-height:32px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px}
+.item .top{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.item .top button{min-height:36px;padding:0 10px;font-size:13px}
+.add{border-style:dashed;color:var(--acc);font-weight:600}
+.photo{display:flex;gap:12px;align-items:center}
+.photo img,.photo span{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--line);flex:none}
+.hint{font-size:13px;color:var(--mute);margin:0}
+#stage{position:sticky;top:16px}
+#wrap{width:100%;overflow:hidden;border-radius:6px;box-shadow:0 10px 40px rgba(16,34,59,.25)}
+#status{font-size:14px;color:var(--mute);min-height:22px;margin-top:8px}
+@media(max-width:900px){#stage{position:static}}
+
+/* ===== CV (khổ A4 794×1123) ===== */
+.cv{width:794px;height:1123px;background:#fff;color:#12355b;display:grid;grid-template-columns:290px 1fr;font-family:Poppins,Arial,sans-serif;transform-origin:0 0;overflow:hidden}
+.cv .side{background:#12355b;color:#fff;padding:0 30px 30px;position:relative;border-top-right-radius:0;border-bottom-right-radius:0}
+.cv .ph{margin:36px auto 28px;width:200px;height:220px;border-radius:50%;background:#2b5582 center/cover no-repeat;border:7px solid #fff;display:grid;place-items:center;font-size:56px;font-weight:700;color:#fff}
+.cv .side h3{font-size:19px;font-weight:700;margin:26px 0 12px;letter-spacing:0}
+.cv .side p,.cv .side li{font-size:13.5px;line-height:1.55;margin:0}
+.cv .side ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.cv .ct{display:grid;gap:12px}
+.cv .ct div{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:center;font-size:13px;word-break:break-word}
+.cv .ct svg{width:20px;height:20px;fill:#fff}
+.cv .lg{display:grid;grid-template-columns:1fr 60px;gap:8px 10px;align-items:center;font-size:13.5px}
+.cv .bar{height:6px;border-radius:3px;background:#3c6696;overflow:hidden}
+.cv .bar i{display:block;height:100%;background:#fff;border-radius:3px}
+.cv .mainc{padding:70px 48px 40px 56px;display:flex;flex-direction:column}
+.cv .nm{font-size:50px;line-height:1.02;font-weight:800;margin:0;text-transform:uppercase;letter-spacing:-1px}
+.cv .jt{font-size:21px;font-weight:500;margin:12px 0 0;color:#2b5582;text-transform:uppercase;letter-spacing:.5px}
+.cv .sum{font-size:13.5px;color:#2b4a6e;margin:18px 0 0;line-height:1.6}
+.cv h2{font-size:23px;font-weight:700;margin:34px 0 14px;text-transform:uppercase}
+.cv .tl{border-left:2px solid #12355b;margin-left:-24px;padding-left:22px;display:grid;gap:18px}
+.cv .en{position:relative}
+.cv .en::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:#12355b}
+.cv .eh{display:grid;grid-template-columns:1fr auto;gap:10px}
+.cv .eh b{font-size:15px;font-weight:700;color:#1f4f86}
+.cv .eh em{font-size:12px;text-align:right;color:#12355b;max-width:130px}
+.cv .sc{font-size:14px;color:#2b5582}
+.cv .en ul{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:#2b5582;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Tạo CV của bạn</h1><p>Điền thông tin bên trái, CV bên phải cập nhật ngay. Dữ liệu chỉ lưu trên máy bạn.</p></div>
+  <div class="acts">
+    <button type="button" id="reset">Xoá hết</button>
+    <button type="button" id="sample">Nạp ví dụ</button>
+    <button type="button" class="pri" id="pdf">Tải PDF</button>
+  </div>
+</header>
+<main>
+<form id="f" autocomplete="on">
+  <fieldset>
+    <legend>Thông tin cá nhân</legend>
+    <div class="photo"><span id="phprev"></span><label style="flex:1">Ảnh chân dung<input type="file" id="photo" accept="image/*"></label></div>
+    <label>Họ và tên<input id="name" data-k="name"></label>
+    <label>Vị trí ứng tuyển / chức danh<input id="title" data-k="title"></label>
+    <label>Giới thiệu ngắn (không bắt buộc)<textarea id="summary" data-k="summary"></textarea></label>
+  </fieldset>
+  <fieldset>
+    <legend>Liên hệ</legend>
+    <label>Số điện thoại<input id="phone" data-k="phone" inputmode="tel"></label>
+    <label>Email<input id="email" data-k="email" type="email"></label>
+    <label>Địa chỉ<input id="addr" data-k="addr"></label>
+  </fieldset>
+  <fieldset>
+    <legend>Học vấn</legend>
+    <div id="edu" class="list"></div>
+    <button type="button" class="add" data-add="edu">+ Thêm học vấn</button>
+  </fieldset>
+  <fieldset>
+    <legend>Kinh nghiệm làm việc</legend>
+    <div id="exp" class="list"></div>
+    <button type="button" class="add" data-add="exp">+ Thêm kinh nghiệm</button>
+  </fieldset>
+  <fieldset>
+    <legend>Ngoại ngữ</legend>
+    <div id="langs" class="list"></div>
+    <button type="button" class="add" data-add="langs">+ Thêm ngoại ngữ</button>
+  </fieldset>
+  <fieldset>
+    <legend>Kỹ năng và sở thích</legend>
+    <label>Kỹ năng (mỗi dòng một kỹ năng)<textarea id="skills" data-k="skills"></textarea></label>
+    <label>Sở thích (mỗi dòng một mục)<textarea id="hobbies" data-k="hobbies"></textarea></label>
+  </fieldset>
+  <p class="hint">Mẹo: CV vừa một trang A4. Nếu chữ tràn, hãy rút gọn mô tả công việc còn 2–3 ý.</p>
+</form>
+<section id="stage" aria-label="Xem trước CV">
+  <div id="wrap"><div class="cv" id="cv"></div></div>
+  <div id="status"></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const KEY='cv-maker-v1';
+const SAMPLE={name:'Nguyễn Minh Anh',title:'Chuyên viên quản lý dự án',summary:'Ba năm kinh nghiệm điều phối dự án, quen lập kế hoạch, theo dõi tiến độ và làm việc với nhiều phòng ban.',phone:'0901 555 123',email:'minhanh@email.com',addr:'Quận 1, TP. Hồ Chí Minh',photo:'',
+edu:[{d:'Thạc sĩ Quản trị kinh doanh',s:'Trường Đại học Kinh tế TP.HCM',y:'2021 - 2023'},{d:'Cử nhân Quản trị hành chính',s:'Trường Đại học Mở TP.HCM',y:'2017 - 2021'}],
+exp:[{r:'Chuyên viên quản lý dự án',c:'Công ty ABC - TP.HCM',y:'01/2023 - nay',b:'Lập kế hoạch dự án và quản lý tiến độ\nQuản lý nguồn lực và ngân sách\nNhận diện và xử lý rủi ro phát sinh'},
+{r:'Trợ lý dự án',c:'Công ty ABC - TP.HCM',y:'09/2021 - 12/2022',b:'Viết báo cáo tiến độ hằng tuần\nTham gia các cuộc họp theo dõi dự án'}],
+langs:[{n:'Tiếng Anh',v:80},{n:'Tiếng Nhật',v:40}],
+skills:'Quản lý thời gian\nKỹ năng tổ chức\nGiao tiếp\nLãnh đạo nhóm\nPhần mềm quản lý dự án\nQuản lý ngân sách',hobbies:'Đọc sách\nLeo núi\nThể dục'};
+const EMPTY={name:'',title:'',summary:'',phone:'',email:'',addr:'',photo:'',edu:[{d:'',s:'',y:''}],exp:[{r:'',c:'',y:'',b:''}],langs:[{n:'',v:60}],skills:'',hobbies:''};
+const NEW={edu:{d:'',s:'',y:''},exp:{r:'',c:'',y:'',b:''},langs:{n:'',v:60}};
+const FIELDS={edu:[['d','Bằng cấp / chuyên ngành'],['s','Trường - thành phố'],['y','Thời gian (vd: 2019 - 2023)']],
+exp:[['r','Chức danh'],['c','Công ty - thành phố'],['y','Thời gian (vd: 03/2022 - nay)'],['b','Mô tả công việc (mỗi dòng một ý)','t']],
+langs:[['n','Ngôn ngữ'],['v','Mức độ','r']]};
+const TITLES={edu:'Học vấn',exp:'Kinh nghiệm',langs:'Ngoại ngữ'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+S=S||window.claude?.hot?.data?.cv||structuredClone(SAMPLE);
+window.claude?.hot?.snapshot?.(()=>({cv:S}));
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('status').textContent='Ảnh quá lớn để lưu trên máy, nhưng CV vẫn hiển thị bình thường.'}};
+
+function fillForm(){
+  document.querySelectorAll('[data-k]').forEach(el=>el.value=S[el.dataset.k]||'');
+  $('phprev').outerHTML=S.photo?`<img id="phprev" src="${esc(S.photo)}" alt="">`:'<span id="phprev"></span>';
+  for(const k of ['edu','exp','langs'])drawList(k);
+}
+function drawList(k){
+  $(k).innerHTML=S[k].map((it,i)=>`<div class="item"><div class="top">${TITLES[k]} ${i+1}<button type="button" data-del="${k}" data-i="${i}">Xoá</button></div>${
+    FIELDS[k].map(([f,lab,t])=>{const id=`${k}-${i}-${f}`,a=`id="${id}" data-l="${k}" data-i="${i}" data-f="${f}"`;
+      return t==='t'?`<label>${lab}<textarea ${a}>${esc(it[f])}</textarea></label>`:
+             t==='r'?`<label>${lab}: <span>${it[f]}%</span><input type="range" min="10" max="100" step="5" value="${+it[f]||0}" ${a}></label>`:
+             `<label>${lab}<input value="${esc(it[f])}" ${a}></label>`}).join('')}</div>`).join('')||'<p class="hint">Chưa có mục nào.</p>';
+}
+const ICON={
+ phone:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>',
+ mail:'<svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm10 7 9-6H3z"/></svg>',
+ home:'<svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v10h5v-6h4v6h5V11h3z"/></svg>'};
+function renderCV(){
+  const ini=lines(S.name.replace(/\s+/g,'\n')).map(w=>w[0]).slice(-2).join('').toUpperCase();
+  const ct=[['phone',S.phone],['mail',S.email],['home',S.addr]].filter(x=>x[1]);
+  const edu=S.edu.filter(e=>e.d||e.s), exp=S.exp.filter(e=>e.r||e.c), lg=S.langs.filter(l=>l.n);
+  $('cv').innerHTML=`<aside class="side">
+   <div class="ph" style="${S.photo?`background-image:url('${esc(S.photo)}')`:''}">${S.photo?'':esc(ini)}</div>
+   ${ct.length?`<h3>LIÊN HỆ</h3><div class="ct">${ct.map(([i,v])=>`<div>${ICON[i]}<span>${esc(v)}</span></div>`).join('')}</div>`:''}
+   ${lg.length?`<h3>NGOẠI NGỮ</h3><div class="lg">${lg.map(l=>`<span>${esc(l.n)}</span><div class="bar"><i style="width:${+l.v||0}%"></i></div>`).join('')}</div>`:''}
+   ${lines(S.skills).length?`<h3>KỸ NĂNG</h3><ul>${lines(S.skills).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+   ${lines(S.hobbies).length?`<h3>SỞ THÍCH</h3><ul>${lines(S.hobbies).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+  </aside>
+  <section class="mainc">
+   <h1 class="nm">${esc(S.name||'Họ và tên')}</h1>
+   <p class="jt">${esc(S.title||'Vị trí ứng tuyển')}</p>
+   ${S.summary?`<p class="sum">${esc(S.summary)}</p>`:''}
+   ${edu.length?`<h2>Học vấn</h2><div class="tl">${edu.map(e=>`<div class="en"><div class="eh"><b>${esc(e.d)}</b><em>${esc(e.y)}</em></div><div class="sc">${esc(e.s)}</div></div>`).join('')}</div>`:''}
+   ${exp.length?`<h2>Kinh nghiệm làm việc</h2><div class="tl">${exp.map(e=>`<div class="en"><div class="eh"><b>${esc(e.r)}</b><em>${esc(e.y)}</em></div><div class="sc"><i>${esc(e.c)}</i></div>${lines(e.b).length?`<ul>${lines(e.b).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`:''}
+  </section>`;
+  const m=$('cv').querySelector('.mainc');
+  $('status').textContent=m.scrollHeight>1123+2?'Nội dung đang dài hơn một trang A4, hãy rút gọn bớt.':'';
+}
+function fit(){const w=$('wrap').clientWidth,s=w/794;$('cv').style.transform=`scale(${s})`;$('wrap').style.height=1123*s+'px'}
+const ro=new ResizeObserver(fit);ro.observe($('wrap'));
+const upd=()=>{renderCV();save()};
+
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.k){S[t.dataset.k]=t.value}
+  else if(t.dataset.l){const it=S[t.dataset.l][+t.dataset.i];it[t.dataset.f]=t.type==='range'?+t.value:t.value;if(t.type==='range')t.previousElementSibling.textContent=t.value+'%'}
+  else return;
+  upd();
+});
+$('f').addEventListener('click',e=>{
+  const a=e.target.dataset.add,d=e.target.dataset.del;
+  if(a){S[a].push(structuredClone(NEW[a]));drawList(a);upd();$(a).lastElementChild.querySelector('input,textarea')?.focus()}
+  if(d){S[d].splice(+e.target.dataset.i,1);drawList(d);upd()}
+});
+$('photo').addEventListener('change',e=>{
+  const file=e.target.files[0];if(!file)return;
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),m=500,r=Math.min(1,m/Math.max(img.width,img.height));
+    c.width=img.width*r;c.height=img.height*r;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    S.photo=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(img.src);fillForm();upd()};
+  img.src=URL.createObjectURL(file);
+});
+let undo=null;
+$('reset').addEventListener('click',()=>{undo=structuredClone(S);S=structuredClone(EMPTY);fillForm();upd();$('status').innerHTML='Đã xoá. <button type="button" id="und">Hoàn tác</button>'});
+$('sample').addEventListener('click',()=>{undo=structuredClone(S);S=structuredClone(SAMPLE);fillForm();upd();$('status').innerHTML='Đã nạp ví dụ (thông tin mẫu). <button type="button" id="und">Hoàn tác</button>'});
+$('status').addEventListener('click',e=>{if(e.target.id==='und'&&undo){S=undo;undo=null;fillForm();upd()}});
+
+let dl=null;
+window.claude?.use?.('downloads').then(x=>dl=x).catch(()=>{});
+$('pdf').addEventListener('click',async()=>{
+  const st=$('status');
+  if(!window.html2canvas||!window.jspdf){st.textContent='Chưa tải xong công cụ tạo PDF, hãy thử lại sau vài giây.';return}
+  st.textContent='Đang tạo PDF...';
+  const box=document.createElement('div');box.style.cssText='position:fixed;left:-9999px;top:0';
+  const cl=$('cv').cloneNode(true);cl.style.transform='none';cl.id='';box.appendChild(cl);document.body.appendChild(box);
+  try{
+    await document.fonts.ready;
+    const can=await html2canvas(cl,{scale:2.5,useCORS:true,backgroundColor:'#ffffff'});
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'});
+    pdf.addImage(can.toDataURL('image/jpeg',.95),'JPEG',0,0,210,297);
+    const blob=pdf.output('blob'),fn='CV-'+(S.name||'cua-toi').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/\s+/g,'-')+'.pdf';
+    if(dl){await dl.save({filename:fn,data:blob});st.textContent='Đã tạo '+fn+'.'}
+    else st.textContent='Trang này không cho tải file ở chế độ xem hiện tại. Hãy mở trang từ tài khoản Claude của bạn.';
+  }catch(err){st.textContent='Không lưu được PDF: '+(err?.message||'đã bị huỷ')}
+  finally{box.remove()}
+});
+fillForm();renderCV();
+}
+</script>
+</body>
+</html>
