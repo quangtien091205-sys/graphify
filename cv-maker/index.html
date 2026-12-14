@@ -69,7 +69,7 @@ input[type=range]{padding:0;border:0;accent-color:var(--acc);min-height:32px}
 .cv .eh b{font-size:15px;font-weight:700;color:#1f4f86}
 .cv .eh em{font-size:12px;text-align:right;color:#12355b;max-width:130px}
 .cv .sc{font-size:14px;color:#2b5582}
-.cv .en ul{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:#2b5582;line-height:1.5}
+.cv sub,.cv sup{font-size:.68em;line-height:0}.cv .en ul{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:#2b5582;line-height:1.5}
 </style>
 </head>
 <body>
@@ -138,9 +138,19 @@ skills:'Quản lý thời gian\nKỹ năng tổ chức\nGiao tiếp\nLãnh đạ
 const EMPTY={name:'',title:'',summary:'',phone:'',email:'',addr:'',photo:'',edu:[{d:'',s:'',y:''}],exp:[{r:'',c:'',y:'',b:''}],langs:[{n:'',v:60}],skills:'',hobbies:''};
 const NEW={edu:{d:'',s:'',y:''},exp:{r:'',c:'',y:'',b:''},langs:{n:'',v:60}};
 const FIELDS={edu:[['d','Bằng cấp / chuyên ngành'],['s','Trường - thành phố'],['y','Thời gian (vd: 2019 - 2023)']],
-exp:[['r','Chức danh'],['c','Công ty - thành phố'],['y','Thời gian (vd: 03/2022 - nay)'],['b','Mô tả công việc (mỗi dòng một ý)','t']],
+exp:[['r','Chức danh'],['c','Công ty - thành phố'],['y','Thời gian (vd: 03/2022 - nay)'],['b','Mô tả công việc (mỗi dòng một ý). Gõ NH4+, NO3-, PO43-, Fe2+, BOD5: CV tự viết số dưới, dấu trên','t']],
 langs:[['n','Ngôn ngữ'],['v','Mức độ','r']]};
 const TITLES={edu:'Học vấn',exp:'Kinh nghiệm',langs:'Ngoại ngữ'};
+const EL=new Set('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Ti Cr Mn Fe Co Ni Cu Zn As Se Br Cd Sn Hg Pb Ba Sr I Ag Au Mo'.split(' '));
+const chem=t=>t.replace(/\bBOD5\b/g,'BOD<sub>5</sub>').replace(/(^|[^A-Za-z0-9])((?:[A-Z][a-z]?\d*)+)([+\-\u2212\u207a\u207b])?(?=$|[^A-Za-z0-9])/g,(m,pre,f,ch)=>{
+  const ps=[...f.matchAll(/([A-Z][a-z]?)(\d*)/g)];
+  if(!ps.every(x=>EL.has(x[1])))return m;
+  const multi=ps.length>1;
+  if(!ch&&!(multi&&/\d/.test(f)))return m;
+  ch=ch?(/[+\u207a]/.test(ch)?'+':'\u2212'):'';let q='';
+  const out=ps.map((x,i)=>{let d=x[2];if(ch&&i===ps.length-1){if(!multi){q=d;d=''}else if(d.length>1){q=d.slice(-1);d=d.slice(0,-1)}}return x[1]+(d?`<sub>${d}</sub>`:'')}).join('');
+  return pre+out+(ch?`<sup>${q}${ch}</sup>`:'')});
+const X=s=>chem(esc(s));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 let S;
@@ -174,15 +184,15 @@ function renderCV(){
    <div class="ph" style="${S.photo?`background-image:url('${esc(S.photo)}')`:''}">${S.photo?'':esc(ini)}</div>
    ${ct.length?`<h3>LIÊN HỆ</h3><div class="ct">${ct.map(([i,v])=>`<div>${ICON[i]}<span>${esc(v)}</span></div>`).join('')}</div>`:''}
    ${lg.length?`<h3>NGOẠI NGỮ</h3><div class="lg">${lg.map(l=>`<span>${esc(l.n)}</span><div class="bar"><i style="width:${+l.v||0}%"></i></div>`).join('')}</div>`:''}
-   ${lines(S.skills).length?`<h3>KỸ NĂNG</h3><ul>${lines(S.skills).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
-   ${lines(S.hobbies).length?`<h3>SỞ THÍCH</h3><ul>${lines(S.hobbies).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
+   ${lines(S.skills).length?`<h3>KỸ NĂNG</h3><ul>${lines(S.skills).map(s=>`<li>${X(s)}</li>`).join('')}</ul>`:''}
+   ${lines(S.hobbies).length?`<h3>SỞ THÍCH</h3><ul>${lines(S.hobbies).map(s=>`<li>${X(s)}</li>`).join('')}</ul>`:''}
   </aside>
   <section class="mainc">
    <h1 class="nm">${esc(S.name||'Họ và tên')}</h1>
    <p class="jt">${esc(S.title||'Vị trí ứng tuyển')}</p>
-   ${S.summary?`<p class="sum">${esc(S.summary)}</p>`:''}
-   ${edu.length?`<h2>Học vấn</h2><div class="tl">${edu.map(e=>`<div class="en"><div class="eh"><b>${esc(e.d)}</b><em>${esc(e.y)}</em></div><div class="sc">${esc(e.s)}</div></div>`).join('')}</div>`:''}
-   ${exp.length?`<h2>Kinh nghiệm làm việc</h2><div class="tl">${exp.map(e=>`<div class="en"><div class="eh"><b>${esc(e.r)}</b><em>${esc(e.y)}</em></div><div class="sc"><i>${esc(e.c)}</i></div>${lines(e.b).length?`<ul>${lines(e.b).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`:''}
+   ${S.summary?`<p class="sum">${X(S.summary)}</p>`:''}
+   ${edu.length?`<h2>Học vấn</h2><div class="tl">${edu.map(e=>`<div class="en"><div class="eh"><b>${X(e.d)}</b><em>${esc(e.y)}</em></div><div class="sc">${esc(e.s)}</div></div>`).join('')}</div>`:''}
+   ${exp.length?`<h2>Kinh nghiệm làm việc</h2><div class="tl">${exp.map(e=>`<div class="en"><div class="eh"><b>${X(e.r)}</b><em>${esc(e.y)}</em></div><div class="sc"><i>${X(e.c)}</i></div>${lines(e.b).length?`<ul>${lines(e.b).map(b=>`<li>${X(b)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`:''}
   </section>`;
   const m=$('cv').querySelector('.mainc');
   $('status').textContent=m.scrollHeight>1123+2?'Nội dung đang dài hơn một trang A4, hãy rút gọn bớt.':'';
