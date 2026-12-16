@@ -150,7 +150,7 @@ const chem=t=>t.replace(/\bBOD5\b/g,'BOD<sub>5</sub>').replace(/(^|[^A-Za-z0-9])
   ch=ch?(/[+\u207a]/.test(ch)?'+':'\u2212'):'';let q='';
   const out=ps.map((x,i)=>{let d=x[2];if(ch&&i===ps.length-1){if(!multi){q=d;d=''}else if(d.length>1){q=d.slice(-1);d=d.slice(0,-1)}}return x[1]+(d?`<sub>${d}</sub>`:'')}).join('');
   return pre+out+(ch?`<sup>${q}${ch}</sup>`:'')});
-const X=s=>chem(esc(s));
+const X=s=>chem(esc(s)).replace(/([A-Z])-(?=[A-Z])/g,'$1\u2011');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 let S;
